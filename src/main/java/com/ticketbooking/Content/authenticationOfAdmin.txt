@@ -1,0 +1,89 @@
+✅ What “validation” means in your case
+
+You want to validate three things, in this order:
+
+1️⃣ User exists
+2️⃣ Password is correct
+3️⃣ User is ADMIN (authorization)
+
+Only then → allow add event
+
+🔁 Complete login + admin validation flow (CLEAR)
+Step 1: User enters credentials (Terminal)
+
+userId
+
+password
+
+⬇️
+
+Step 2: Controller
+
+Receives input
+
+Sends it to Service
+
+❌ Does NOT validate anything
+
+⬇️
+
+Step 3: Service layer (ALL validation happens here 🧠)
+
+Service does:
+
+Validation 1: User exists
+
+user = userRepository.findUserById(userId)
+if user == null → reject
+
+
+Validation 2: Password check (authentication)
+
+if inputPassword != user.password → reject
+
+
+Validation 3: Role check (authorization)
+
+if user.role != ADMIN → reject
+
+
+✔ If all pass → allow admin action
+
+⬇️
+
+Step 4: Repository
+
+Only fetches data
+
+No decisions
+
+📦 What repository does (VERY IMPORTANT)
+UserRepository responsibility:
+
+Fetch user data from DB
+
+Return User model
+
+❌ It does NOT:
+
+Validate password
+
+Check role
+
+Decide access
+
+This keeps repository clean and reusable.
+
+🧠 Why validation MUST be in Service (theory)
+
+Because:
+
+Service controls business rules
+
+Validation is business logic
+
+Multiple controllers may reuse same service
+
+Keeps authorization centralized
+
+👉 This is textbook layered architecture.

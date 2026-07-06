@@ -1,0 +1,22 @@
+UserService
+   └── UserRepository
+
+EventService
+   ├── EventRepository
+   └── SeatRepository
+
+BookingService
+   ├── SeatRepository
+   ├── BookingRepository
+   └── BookingLogRepository
+
+
+BookingService owns:
+    seat availability check
+    row-level locking
+    transaction control
+    booking creation
+    seat status update
+    booking logs
+    commit / rollback
+

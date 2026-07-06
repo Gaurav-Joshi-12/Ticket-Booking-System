@@ -1,0 +1,118 @@
+1️⃣ UserRepository (authentication & role)
+Why it exists
+
+Users are independent entities and are used for:
+
+Login
+
+Role validation (ADMIN / USER)
+
+Active user check
+
+What it should handle
+
+Validate user credentials
+
+Fetch user by ID
+
+Fetch user role
+
+Check if user is active
+
+What it should NOT do
+
+❌ Booking logic
+❌ Event creation
+❌ Thread logic
+
+📌 Auth & identity only
+
+2️⃣ EventRepository (admin-only data)
+Why it exists
+
+Events are created only by ADMIN.
+
+What it should handle
+
+Insert new event
+
+Fetch event by ID
+
+List all events (optional)
+
+What it should NOT do
+
+❌ Role check
+❌ Seat creation logic
+❌ Booking logic
+
+📌 Repository doesn’t care who calls it.
+
+3️⃣ SeatRepository ⭐ (MOST IMPORTANT)
+Why it exists
+
+Seats are the shared resource — concurrency happens here.
+
+What it should handle
+
+Fetch seat by ID
+
+Lock seat row (row-level locking)
+
+Update seat status (AVAILABLE / BOOKED)
+
+Fetch seats for an event
+
+What it should NOT do
+
+❌ Decide success or failure
+❌ Start/commit transactions
+
+📌 This repository is concurrency-critical
+
+4️⃣ BookingRepository
+Why it exists
+
+Bookings represent the result of booking attempts.
+
+What it should handle
+
+Insert booking record
+
+Update booking status
+
+Fetch booking by ID
+
+What it should NOT do
+
+❌ Seat availability logic
+❌ Role validation
+
+📌 Booking lifecycle only.
+
+5️⃣ BookingLogRepository
+Why it exists
+
+Logs are audit & debugging data.
+
+What it should handle
+
+Insert log entries
+
+Store:
+
+action
+
+message
+
+thread name
+
+timestamp
+
+What it should NOT do
+
+❌ Business decisions
+❌ Throw logic exceptions
+
+📌 Logging should never block main logic.
+
